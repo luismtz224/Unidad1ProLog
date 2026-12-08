@@ -705,3 +705,20 @@ docker compose run --rm herramientas mix test
 ```
 
 `mix test` no necesita la base de datos ni el servidor: sólo prueba el núcleo.
+
+# Proyecto 3 — Permisos (RBAC) en Prolog
+
+**Integración escogida:** 1. La página le pregunta a Prolog por HTTP.
+
+| Usuario | Rol | Puede |
+|---|---|---|
+| pedro | visitante | ver |
+| luis | usuario | ver, registrar |
+| ana | moderador | ver, registrar, editar, rescatar |
+| dora | admin | ver, registrar, editar, rescatar, borrar |
+
+**Cómo se prueba:** `docker compose up --build`, abrir http://localhost:8080 y escoger un usuario en "Entrar como".
+Los botones que no puede usar se ven apagados.
+
+El permiso `editar` está definido, pero la app todavía no tiene un botón para editar.
+Esta integración solo apaga botones en la página; no bloquea las llamadas directas al backend.

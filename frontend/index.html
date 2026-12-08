@@ -32,13 +32,17 @@
       </svg>
     </button>
   </div>
+  <div class="rbac-barra">
+    <label>Entrar como <select id="usuario"></select></label>
+    <span id="rbac-resumen"></span>
+  </div>
   <nav class="tabs" aria-label="Secciones">
-    <button class="tab active" data-view="form">Registrar</button>
-    <button class="tab" data-view="map">Mapa</button>
-    <button class="tab" data-view="list">Lista</button>
-    <button class="tab" data-view="rescue">Rescate</button>
-    <button class="tab" data-view="lost">Perros Perdidos</button>
-    <button class="tab" data-view="stats">Estadísticas</button>
+    <button class="tab active" data-view="form" data-permiso="registrar">Registrar</button>
+    <button class="tab" data-view="map" data-permiso="ver">Mapa</button>
+    <button class="tab" data-view="list" data-permiso="ver">Lista</button>
+    <button class="tab" data-view="rescue" data-permiso="rescatar">Rescate</button>
+    <button class="tab" data-view="lost" data-permiso="ver">Perros Perdidos</button>
+    <button class="tab" data-view="stats" data-permiso="ver">Estadísticas</button>
   </nav>
 </header>
 
@@ -109,7 +113,7 @@
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">Publicar ficha</button>
+        <button type="submit" class="submit-btn" data-permiso="registrar">Publicar ficha</button>
         <p id="form-status" class="form-status" role="status"></p>
       </form>
 
@@ -227,7 +231,7 @@
   <section id="view-detail" class="view">
     <div class="detail-header">
       <button id="back-to-list" class="ghost-btn">← Volver a la lista</button>
-      <button id="btn-eliminar" class="danger-btn">Eliminar</button>
+      <button id="btn-eliminar" class="danger-btn" data-permiso="borrar">Eliminar</button>
     </div>
     <div id="detail-content" class="detail-content"></div>
   </section>
@@ -272,5 +276,7 @@
 <script src="app.js?v=7"></script>
 <!-- Estadísticas (P2): archivo propio para no mezclarlo con app.js -->
 <script src="f-estadisticas.js?v=1"></script>
+<!-- RBAC (P3): permisos que decide Prolog -->
+<script src="rbac.js?v=1"></script>
 </body>
 </html>
